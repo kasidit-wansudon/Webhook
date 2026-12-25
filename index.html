@@ -10,12 +10,14 @@
     <div id="notifications"></div>
 
     <script>
-        const socket = new WebSocket('ws://localhost:8081');
+        const socket = new WebSocket('ws://localhost:' + (new URLSearchParams(location.search).get('port') || 8081));
 
         socket.onmessage = function(event) {
             const data = JSON.parse(event.data);
             const notificationsDiv = document.getElementById('notifications');
-            notificationsDiv.innerHTML += `<p>Event: ${data.event}, Message: ${data.message}</p>`;
+            const line = document.createElement('p');
+            line.textContent = `Event: ${data.event}, Message: ${data.message}`;
+            notificationsDiv.appendChild(line);
         };
 
         socket.onclose = function() {
